@@ -1,115 +1,57 @@
 # Nifa Bulk Media Uploader
 
-A powerful WordPress plugin for bulk uploading images and videos from ZIP files with a beautiful glassmorphism UI.
+[![CI](https://github.com/nimafadaei/nifa-bulk-media-uploader/actions/workflows/ci.yml/badge.svg)](https://github.com/nimafadaei/nifa-bulk-media-uploader/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/nimafadaei/nifa-bulk-media-uploader)](https://github.com/nimafadaei/nifa-bulk-media-uploader/releases/latest)
+[![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
 
-![Nifa Bulk Media Uploader](https://github.com/nimafadaei/nifa-bulk-media-uploader/raw/main/assets/images/banner.png)
+A WordPress plugin that adds every image and video in a ZIP file to the media library.
 
+[راهنمای فارسی](README.fa.md)
 
-🚀 Features
+![The upload page in the WordPress admin](docs/screenshot.png)
 
-- **Bulk Upload**: Upload multiple images and videos at once using ZIP files
-- **Glassmorphism UI**: Modern and attractive user interface with glassmorphism styling
-- **Drag & Drop**: Easy drag and drop interface for ZIP file uploads
-- **Progress Tracking**: Real-time progress tracking for upload and processing
-- **Customizable Settings**: Configure maximum file size, allowed file types, and more
-- **Media Library Integration**: All uploaded files are added to the WordPress media library
-- **Batch Processing**: Efficient batch processing to handle large ZIP files
+## Features
 
-📋 Requirements
+- Drag and drop a ZIP file, with progress shown for upload and import
+- Imports in batches, so large archives do not hit the server's time limit
+- Checks the content of every file, not just its extension
+- Settings for the maximum ZIP size, allowed file types, batch size and year/month folders
 
-- WordPress 5.0 or higher
-- PHP 7.2 or higher
-- ZipArchive PHP extension
+## Requirements
 
-💾 Installation
+- WordPress 5.0 or later
+- PHP 7.2 or later with the ZipArchive extension
 
-Manual Installation
+## Installation
 
-1. Download the latest release ZIP file
-2. Go to your WordPress admin dashboard
-3. Navigate to Plugins > Add New
-4. Click "Upload Plugin"
-5. Select the downloaded ZIP file and click "Install Now"
-6. After installation, click "Activate"
+1. Download `nifa-bulk-media-uploader-x.y.z.zip` from the [latest release](https://github.com/nimafadaei/nifa-bulk-media-uploader/releases/latest).
+2. In WordPress, go to **Plugins > Add New > Upload Plugin**, choose the file and activate the plugin.
 
-From GitHub
+## Usage
 
-1. Clone this repository to your local machine
-2. Create a ZIP file of the plugin directory
-3. Follow the manual installation steps above
+1. Open **Bulk Media Uploader** in the admin menu.
+2. Drop your ZIP file on the page, or click to choose it.
+3. Click **Upload and Process** and keep the page open until the results appear.
 
-🔧 Usage
+Anyone who can upload files can use the page. Only administrators can change the settings.
 
-1. After installation, you'll find a new menu item "Bulk Media Uploader" in your WordPress admin dashboard
-2. Click on this menu to access the main plugin page
-3. Drag and drop your ZIP file containing images and videos, or click to select a file
-4. Click "Upload and Process" to start the upload process
-5. Wait for the upload and processing to complete
-6. All media files will be added to your WordPress media library
+The server's own `upload_max_filesize` and `post_max_size` limits still apply. If a ZIP file under the plugin's limit is rejected, raise those in PHP or split the archive.
 
-⚙️ Settings
+## Development
 
-Access the plugin settings by navigating to "Bulk Media Uploader" > "Settings" in your WordPress admin dashboard.
+Clone the repository into `wp-content/plugins/nifa-bulk-media-uploader`. There is no build step.
 
-**General Settings**
-- **Maximum ZIP File Size (MB)**: Set the maximum size of ZIP files that can be uploaded
-- **Auto-Organize Uploads**: Automatically organize uploads by date
+| Path | Purpose |
+| --- | --- |
+| `nifa-bulk-media-uploader.php` | Plugin header and activation hooks |
+| `includes/class-nifa-bulk-media-uploader.php` | Settings and AJAX endpoints |
+| `includes/class-nifa-bulk-media-uploader-admin.php` | Admin pages |
+| `includes/class-nifa-bulk-media-uploader-zip-handler.php` | Upload, extraction and import |
 
-File Settings
-- **Allowed File Types**: Select which file types can be uploaded through the bulk uploader
+To release, update the version in the plugin header, `NIFA_BMU_VERSION`, `readme.txt` and `CHANGELOG.md`, then push a `v*` tag.
 
-Advanced Settings
-- **Files Per Batch**: Number of files to process per batch
+Bug reports and pull requests are welcome in [Issues](https://github.com/nimafadaei/nifa-bulk-media-uploader/issues). Report security problems [privately](https://github.com/nimafadaei/nifa-bulk-media-uploader/security/advisories/new).
 
-🔌 Supported File Types
+## License
 
-- Images: JPG, JPEG, PNG, GIF, WebP
-- Videos: MP4, MOV, AVI, WMV, WebM
-
-🛠️ Development
-
-Setup Development Environment
-
-1. Clone this repository to your local WordPress development environment
-2. Navigate to the WordPress plugins directory: `cd /path/to/wordpress/wp-content/plugins/`
-3. Create a symbolic link to your cloned repository: `ln -s /path/to/cloned/repo nifa-bulk-media-uploader`
-4. Activate the plugin in your WordPress admin dashboard
-
-Build from Source
-
-1. Clone this repository
-2. Make your changes
-3. Create a ZIP file of the plugin directory for distribution
-
-📝 Changelog
-
-1.0.0 (Initial Release)
-- Initial release with core functionality
-- Bulk upload of images and videos from ZIP files
-- Glassmorphism UI
-- Customizable settings
-
-🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add some amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-📜 License
-
-This project is licensed under the GPL v2 or later - see the [LICENSE](LICENSE) file for details.
-
-👨‍💻 Author
-
-- **Nima Fadaei**
-- Website: [Nifa Web](https://nifaweb.site)
-- GitHub: [nimafadaei](https://github.com/nimafadaei)
-
-🙏 Acknowledgments
-
-- Thanks to the WordPress community for inspiration and support
-- Special thanks to all contributors and users of this plugin
+[GPL-2.0-or-later](LICENSE) © [Nima Fadaei](https://nifaweb.site)

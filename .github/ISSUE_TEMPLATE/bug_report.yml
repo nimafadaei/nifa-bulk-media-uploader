@@ -1,0 +1,19 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in English or Persian.
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Describe the problem, what you expected, and the steps to reproduce it.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      placeholder: Plugin 1.0.1, WordPress 6.8, PHP 8.3
+    validations:
+      required: true

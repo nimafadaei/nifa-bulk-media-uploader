@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.2', '8.4']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Check PHP syntax
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check JavaScript syntax
+        run: node --check assets/js/nifa-bmu-admin.js
+      - name: Check that all version numbers match
+        run: |
+          version=$(sed -n 's/^ \* Version: //p' nifa-bulk-media-uploader.php)
+          grep -qF "'NIFA_BMU_VERSION', '$version'" nifa-bulk-media-uploader.php
+          grep -qxF "Stable tag: $version" readme.txt
+          grep -qF "## [$version]" CHANGELOG.md
