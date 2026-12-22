@@ -15,7 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Check the version
-        run: grep -qxF " * Version: ${TAG#v}" nifa-bulk-media-uploader.php
+        run: |
+          grep -qxF " * Version: ${TAG#v}" nifa-bulk-media-uploader.php
       - name: Build the ZIP
         run: |
           git archive --format=zip --prefix=nifa-bulk-media-uploader/ \
